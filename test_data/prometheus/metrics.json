@@ -1,0 +1,65 @@
+{
+  "api-checkout": {
+    "http_5xx_rate": {
+      "unit": "req/s",
+      "series": [
+        ["2026-07-02T13:30:00Z", 0.1],
+        ["2026-07-02T13:45:00Z", 0.1],
+        ["2026-07-02T14:00:00Z", 0.2],
+        ["2026-07-02T14:15:00Z", 0.1],
+        ["2026-07-02T14:20:00Z", 0.3],
+        ["2026-07-02T14:23:00Z", 18.4],
+        ["2026-07-02T14:30:00Z", 41.2],
+        ["2026-07-02T14:45:00Z", 47.8],
+        ["2026-07-02T15:00:00Z", 46.1]
+      ]
+    },
+    "http_request_duration_p99_seconds": {
+      "unit": "s",
+      "series": [
+        ["2026-07-02T14:00:00Z", 0.31],
+        ["2026-07-02T14:23:00Z", 4.92],
+        ["2026-07-02T14:45:00Z", 9.87],
+        ["2026-07-02T15:00:00Z", 9.91]
+      ]
+    },
+    "db_connection_pool_in_use": {
+      "unit": "connections",
+      "series": [
+        ["2026-07-02T14:00:00Z", 22],
+        ["2026-07-02T14:20:00Z", 35],
+        ["2026-07-02T14:23:00Z", 100],
+        ["2026-07-02T14:45:00Z", 100],
+        ["2026-07-02T15:00:00Z", 100]
+      ]
+    }
+  },
+  "payments-svc": {
+    "container_memory_usage_bytes": {
+      "unit": "bytes",
+      "series": [
+        ["2026-07-02T09:00:00Z", 480000000],
+        ["2026-07-02T09:10:00Z", 940000000],
+        ["2026-07-02T09:20:00Z", 1020000000],
+        ["2026-07-02T09:30:00Z", 470000000],
+        ["2026-07-02T09:50:00Z", 1010000000]
+      ]
+    }
+  },
+  "firing_alerts": [
+    {
+      "alert": "HighErrorRate",
+      "service": "api-checkout",
+      "severity": "critical",
+      "since": "2026-07-02T14:24:00Z",
+      "summary": "5xx rate above 5% for 5m on api-checkout"
+    },
+    {
+      "alert": "DBConnectionPoolSaturated",
+      "service": "api-checkout",
+      "severity": "warning",
+      "since": "2026-07-02T14:24:00Z",
+      "summary": "DB connection pool at 100% utilisation"
+    }
+  ]
+}

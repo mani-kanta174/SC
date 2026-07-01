@@ -1,0 +1,13 @@
+{
+  "deployments": [
+    {"service": "api-checkout", "version": "v2.4.1", "deployed_at": "2026-07-02T14:20:00Z", "deployed_by": "ci-pipeline", "status": "Succeeded", "notes": "PR #1731: switch checkout DB client to async driver; connection pool settings refactored"},
+    {"service": "api-checkout", "version": "v2.4.0", "deployed_at": "2026-06-28T10:02:00Z", "deployed_by": "ci-pipeline", "status": "Succeeded", "notes": "routine release"},
+    {"service": "payments-svc", "version": "v9.1.3", "deployed_at": "2026-07-01T16:45:00Z", "deployed_by": "ci-pipeline", "status": "Succeeded", "notes": "add batch reconciliation loader"},
+    {"service": "web-frontend", "version": "v5.0.2", "deployed_at": "2026-07-02T11:00:00Z", "deployed_by": "ci-pipeline", "status": "Succeeded", "notes": "routine release"}
+  ],
+  "resource_health": {
+    "api-checkout": {"status": "Degraded", "reason": "Elevated 5xx responses reported by App Gateway health probes since 14:24 UTC", "region": "centralindia"},
+    "payments-svc": {"status": "Available", "reason": "Pods restarting but service endpoints healthy", "region": "centralindia"},
+    "web-frontend": {"status": "Available", "reason": "", "region": "centralindia"}
+  }
+}

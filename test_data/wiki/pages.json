@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "id": "WIKI-201",
+      "title": "api-checkout service overview",
+      "keywords": ["api-checkout", "checkout", "architecture", "database", "pool"],
+      "content": "api-checkout handles the payment step of checkout. Java 17 / Spring Boot, runs in AKS namespace prod. Depends on: payments-svc (gRPC), checkout-db (Azure PostgreSQL, max 100 connections shared across replicas). Known sensitivity: DB connection pool settings live in application.yml and are frequently touched by driver upgrades. Owner: checkout-sre, channel #checkout-oncall."
+    },
+    {
+      "id": "WIKI-315",
+      "title": "Known issue: async driver migration and Hikari pool leaks",
+      "keywords": ["hikari", "async driver", "connection leak", "pool exhausted", "v2.4"],
+      "content": "The migration to the async DB driver (started in v2.4.x) has twice caused connection leaks because the async client does not release connections on request timeout unless leakDetectionThreshold is set. Mitigation: set leakDetectionThreshold=20000 and maxPoolSize per replica = 100 / replica_count. See RB-042 for the rollback procedure."
+    },
+    {
+      "id": "WIKI-118",
+      "title": "payments-svc memory sizing guide",
+      "keywords": ["payments-svc", "memory", "oomkilled", "heap", "batch"],
+      "content": "payments-svc pods run with 1Gi limit and -Xmx768m. Batch jobs (reconciliation loaders) must stream rather than load full datasets; a full-table load exceeds heap within minutes. Owner: payments-sre."
+    }
+  ]
+}

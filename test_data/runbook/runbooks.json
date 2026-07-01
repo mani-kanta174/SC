@@ -1,0 +1,30 @@
+{
+  "RB-042": {
+    "id": "RB-042",
+    "title": "Checkout API: DB connection pool exhaustion / 5xx after deploy",
+    "keywords": ["api-checkout", "connection pool", "exhausted", "5xx", "503", "hikari", "database", "deploy"],
+    "steps": [
+      "1. Confirm pool saturation: prometheus metric db_connection_pool_in_use pegged at max.",
+      "2. Check whether a deploy occurred within 15 minutes before the spike.",
+      "3. If yes, roll back the deploy: az webapp deployment slot swap (or pipeline rollback job 'rollback-api-checkout').",
+      "4. Restart the connection pool: kubectl rollout restart deploy/api-checkout -n prod.",
+      "5. Verify 5xx rate returns to baseline (<0.5 req/s) within 10 minutes.",
+      "6. Post update to incident ticket and notify #checkout-oncall."
+    ],
+    "owner": "checkout-sre",
+    "last_reviewed": "2026-05-11"
+  },
+  "RB-017": {
+    "id": "RB-017",
+    "title": "Java service OOMKilled crash loop",
+    "keywords": ["oomkilled", "out of memory", "heap", "restart", "java", "pod", "payments-svc"],
+    "steps": [
+      "1. Identify the allocation source from heap dump or recent code changes.",
+      "2. If a recent deploy introduced a batch/loader job, disable it via feature flag.",
+      "3. Temporarily raise memory limit +50% to stop the crash loop.",
+      "4. File a bug against the owning team with the heap analysis."
+    ],
+    "owner": "platform-sre",
+    "last_reviewed": "2026-03-02"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "logs": [
+    {"timestamp": "2026-07-02T14:23:04Z", "service": "api-checkout", "level": "error", "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms. connection pool exhausted", "count_similar": 340},
+    {"timestamp": "2026-07-02T14:23:11Z", "service": "api-checkout", "level": "error", "message": "PaymentController POST /v1/checkout returned 503: could not acquire DB connection", "count_similar": 298},
+    {"timestamp": "2026-07-02T14:24:02Z", "service": "api-checkout", "level": "warn", "message": "Retry storm detected from upstream web-frontend, backoff engaged", "count_similar": 55},
+    {"timestamp": "2026-07-02T14:20:41Z", "service": "api-checkout", "level": "info", "message": "Application started. version=v2.4.1 build=8842 config_profile=prod", "count_similar": 6},
+    {"timestamp": "2026-07-02T14:20:39Z", "service": "api-checkout", "level": "info", "message": "DB pool config loaded: maxPoolSize=100 minIdle=10 leakDetectionThreshold=0", "count_similar": 6},
+    {"timestamp": "2026-07-02T13:50:12Z", "service": "api-checkout", "level": "info", "message": "Healthcheck OK", "count_similar": 120},
+    {"timestamp": "2026-07-02T09:12:33Z", "service": "payments-svc", "level": "error", "message": "java.lang.OutOfMemoryError: Java heap space at com.pay.BatchLoader.loadAll", "count_similar": 14},
+    {"timestamp": "2026-07-02T09:12:35Z", "service": "payments-svc", "level": "warn", "message": "Pod payments-svc-7d9f killed: OOMKilled, restart count 3", "count_similar": 9}
+  ]
+}
